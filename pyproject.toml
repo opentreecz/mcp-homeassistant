@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-homeassistant"
+version = "0.1.0"
+description = "MCP (Model Context Protocol) Server for Home Assistant control, configuration, and diagnostics over HTTP/HTTPS REST API and SSH"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [
+    {name = "Lukas"}
+]
+keywords = [
+    "mcp",
+    "homeassistant",
+    "home-assistant",
+    "smarthome",
+    "modelcontextprotocol",
+    "llm",
+    "automation",
+    "iot"
+]
+dependencies = [
+    "mcp>=1.26.0,<2",
+    "requests>=2.31.0,<3",
+    "paramiko>=3.4.0,<4",
+    "python-dotenv>=1.0.0,<2",
+    "pydantic>=2.0,<3",
+    "pyyaml>=6.0,<7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-mock>=3.12.0",
+    "ruff>=0.4.0",
+]
+
+[project.scripts]
+mcp-homeassistant = "mcp_homeassistant.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E9", "F", "B", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
