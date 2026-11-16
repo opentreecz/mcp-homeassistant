@@ -101,8 +101,8 @@ The server exposes **22 high-level MCP tools** organized into logical domains:
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/mcp_homeassistant.git
-cd mcp_homeassistant
+git clone https://github.com/opentreecz/mcp-homeassistant.git
+cd mcp-homeassistant
 
 # Create virtual environment
 python3 -m venv .venv
